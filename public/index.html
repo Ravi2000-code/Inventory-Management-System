@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="app-title">Inventory Management System</h1>
+
+
+  <p id="lastUpdated">Last Updated: Not yet saved</p>
+
+  <div class="controls">
+    <input type="text" id="searchBox" placeholder="Search item...">
+    <button onclick="searchTable()">Search</button>
+    <button onclick="addRow()">Add</button>
+  </div>
+
+  <table id="inventoryTable">
+    <thead>
+      <tr>
+        <th>Table</th>
+        <th>Monitor</th>
+        <th>CPU</th>
+        <th>Keyboard</th>
+        <th>Mouse</th>
+        <th colspan="2">Headset &amp; Condition</th>
+      </tr>
+      <tr>
+        <th></th><th></th><th></th><th></th><th></th>
+        <th>No</th><th>One or Both</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- rows will appear here -->
+    </tbody>
+  </table>
+
+  <div class="buttons">
+    <button onclick="editRow()">Edit</button>
+    <button onclick="saveTable()">Save</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
