@@ -1,144 +1,128 @@
-// === Backend API URLs ===
-const API_URL = 'http://localhost:3000/api/items';
-const LAST_UPDATE_URL = 'http://localhost:3000/api/last-update';
+let items = [];
+let editingId = null;
 
-const tableBody = document.querySelector('#inventoryTable tbody');
-const lastUpdated = document.getElementById('lastUpdated');
-
-// === Load items when page opens ===
-async function loadItems() {
-  const res = await fetch(API_URL);
-  const items = await res.json();
-
-  tableBody.innerHTML = ''; // clear previous rows
-
-  items.forEach(item => {
-    const row = tableBody.insertRow();
-
-    row.innerHTML = `
-      <td contenteditable="true">${item.table_name || ''}</td>
-      <td contenteditable="true">${item.monitor || ''}</td>
-      <td contenteditable="true">${item.cpu || ''}</td>
-      <td contenteditable="true">${item.keyboard || ''}</td>
-      <td contenteditable="true">${item.mouse || ''}</td>
-      <td contenteditable="true">${item.headset_no || ''}</td>
-      <td contenteditable="true">${item.headset_condition || ''}</td>
-      <td>
-        <button onclick="updateItem(${item.id}, this)">Update</button>
-        <button onclick="deleteItem(${item.id})">Delete</button>
-      </td>
-    `;
-  });
-
-  await loadLastUpdated();
+/* LOAD */
+function loadItems() {
+    fetch("/items")
+        .then(res => res.json())
+        .then(data => {
+            items = data;
+            draw(items);
+        });
 }
 
-// === Load last updated date from backend ===
-async function loadLastUpdated() {
-  const res = await fetch(LAST_UPDATE_URL);
-  const data = await res.json();
-  lastUpdated.textContent = "Last Updated: " + (data.last_updated || "No data yet");
-}
+/* DRAW TABLE */
+function draw(list) {
+    const table = document.getElementById("table");
+    table.innerHTML = "";
 
-// === Add new row (before saving to DB) ===
-function addRow() {
-  const row = tableBody.insertRow();
-
-  for (let i = 0; i < 7; i++) {
-    const cell = row.insertCell(i);
-    cell.contentEditable = true;
-    cell.textContent = "";
-  }
-
-  const actionCell = row.insertCell(7);
-  actionCell.innerHTML = `<button onclick="saveRow(this)">Save</button>`;
-}
-
-// === Save a new row to MySQL ===
-async function saveRow(btn) {
-  const row = btn.closest('tr');
-  const cells = row.querySelectorAll('td');
-  const data = {
-    table_name: cells[0].textContent.trim(),
-    monitor: cells[1].textContent.trim(),
-    cpu: cells[2].textContent.trim(),
-    keyboard: cells[3].textContent.trim(),
-    mouse: cells[4].textContent.trim(),
-    headset_no: cells[5].textContent.trim(),
-    headset_condition: cells[6].textContent.trim()
-  };
-
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
-
-  if (res.ok) {
-    alert('✅ Item added successfully!');
-    loadItems();
-  } else {
-    alert('❌ Failed to add item.');
-  }
-}
-
-// === Update existing row in MySQL ===
-async function updateItem(id, btn) {
-  const row = btn.closest('tr');
-  const cells = row.querySelectorAll('td');
-  const data = {
-    table_name: cells[0].textContent.trim(),
-    monitor: cells[1].textContent.trim(),
-    cpu: cells[2].textContent.trim(),
-    keyboard: cells[3].textContent.trim(),
-    mouse: cells[4].textContent.trim(),
-    headset_no: cells[5].textContent.trim(),
-    headset_condition: cells[6].textContent.trim()
-  };
-
-  const res = await fetch(`${API_URL}/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
-
-  if (res.ok) {
-    alert('✅ Item updated successfully!');
-    loadItems();
-  } else {
-    alert('❌ Failed to update item.');
-  }
-}
-
-// === Delete an item from MySQL ===
-async function deleteItem(id) {
-  if (!confirm('Are you sure you want to delete this item?')) return;
-
-  const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
-
-  if (res.ok) {
-    alert('🗑️ Item deleted successfully!');
-    loadItems();
-  } else {
-    alert('❌ Failed to delete item.');
-  }
-}
-
-// === Search items (client-side filter) ===
-function searchTable() {
-  const query = document.getElementById("searchBox").value.toLowerCase();
-  const rows = tableBody.rows;
-  for (let r of rows) {
-    let match = false;
-    for (let cell of r.cells) {
-      if (cell.textContent.toLowerCase().includes(query)) {
-        match = true;
-        break;
-      }
+    if (list.length === 0) {
+        table.innerHTML = `<tr><td colspan="6">No items found</td></tr>`;
+        return;
     }
-    r.style.display = match ? "" : "none";
-  }
+
+    list.forEach(i => {
+        table.innerHTML += `
+        <tr>
+            <td>${i.name}</td>
+            <td>${i.category}</td>
+            <td>${i.serial}</td>
+            <td>${i.description}</td>
+            <td>${i.status}</td>
+            <td>
+                <button onclick="editItem(${i.id})">✏️</button>
+                <button onclick="deleteItem(${i.id})">🗑</button>
+            </td>
+        </tr>`;
+    });
 }
 
-// === Initial load ===
-loadItems();
+/* OPEN FORM */
+function openForm() {
+    editingId = null;
+    document.getElementById("modal").style.display = "flex";
+}
+
+/* CLOSE FORM */
+function closeForm() {
+    document.getElementById("modal").style.display = "none";
+    itemName.value = "";
+    itemCategory.value = "";
+    itemSerial.value = "";
+    itemDesc.value = "";
+    itemStatus.value = "Working";
+}
+
+/* SAVE (ADD OR UPDATE) */
+function save() {
+    const name = itemName.value.trim();
+    const category = itemCategory.value;
+    const serial = itemSerial.value.trim();
+    const description = itemDesc.value.trim();
+    const status = itemStatus.value;
+
+    if (!name || !category || !serial) {
+        alert("Please fill required fields");
+        return;
+    }
+
+    const itemData = { name, category, serial, description, status };
+
+    if (editingId) {
+        fetch("/items/" + editingId, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(itemData)
+        }).then(() => {
+            closeForm();
+            loadItems();
+        });
+    } else {
+        fetch("/items", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(itemData)
+        }).then(() => {
+            closeForm();
+            loadItems();
+        });
+    }
+}
+
+/* EDIT */
+function editItem(id) {
+    const item = items.find(i => i.id === id);
+    editingId = id;
+
+    itemName.value = item.name;
+    itemCategory.value = item.category;
+    itemSerial.value = item.serial;
+    itemDesc.value = item.description;
+    itemStatus.value = item.status;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+/* DELETE */
+function deleteItem(id) {
+    if (!confirm("Are you sure to delete this item?")) return;
+
+    fetch("/items/" + id, {
+        method: "DELETE"
+    }).then(() => loadItems());
+}
+/* FILTER BY CATEGORY */
+function filterCat(cat) {
+    draw(items.filter(i => i.category === cat));
+}
+
+/* SEARCH */
+function searchItem() {
+    const q = search.value.toLowerCase();
+    draw(items.filter(i =>
+        (i.name && i.name.toLowerCase().includes(q)) ||
+        (i.serial && i.serial.toLowerCase().includes(q))
+    ));
+}
+
+window.onload = loadItems;

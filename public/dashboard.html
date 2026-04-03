@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">Inventory Management Dashboard</div>
+
+<div class="container">
+
+<div class="actions">
+    <button onclick="openForm()">+ Add Item</button>
+    <input id="search" placeholder="Search..." onkeyup="searchItem()">
+</div>
+
+<div class="categories">
+    <button onclick="filterCat('Monitor')">Monitor</button>
+    <button onclick="filterCat('Keyboard')">Keyboard</button>
+    <button onclick="filterCat('Mouse')">Mouse</button>
+    <button onclick="filterCat('Headphone')">Headphone</button>
+    <button onclick="filterCat('Dongle')">Dongle</button>
+    <button onclick="filterCat('UPS')">UPS</button>
+    <button onclick="filterCat('Router')">Router</button>
+    <button onclick="loadItems()">All</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Name</th><th>Category</th><th>Serial</th><th>Description</th><th>Status</th><th>Actions</th>
+</tr>
+</thead>
+<tbody id="table"></tbody>
+</table>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h3>Add Inventory Item</h3>
+
+        <input id="name" placeholder="Item Name">
+
+        <!-- CATEGORY SELECT -->
+        <input id="itemName" placeholder="Item Name">
+
+<select id="itemCategory">
+    <option value="">-- Select Category --</option>
+    <option value="Monitor">Monitor</option>
+    <option value="Keyboard">Keyboard</option>
+    <option value="Mouse">Mouse</option>
+    <option value="Headphone">Headphone</option>
+    <option value="Dongle">Dongle</option>
+    <option value="UPS">UPS</option>
+    <option value="Router">Router</option>
+</select>
+
+<input id="itemSerial" placeholder="Serial Number">
+
+<textarea id="itemDesc" placeholder="Item Description"></textarea>
+
+<select id="itemStatus">
+    <option value="Working">Working</option>
+    <option value="Not Working">Not Working</option>
+</select>
+
+
+        <button onclick="save()">💾 Save</button>
+        <button onclick="closeForm()">❌ Cancel</button>
+    </div>
+</div>
+
+
+<script src="app.js"></script>
+</body>
+</html>

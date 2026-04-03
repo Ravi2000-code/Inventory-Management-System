@@ -1,47 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Inventory Management System</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1 class="app-title">Inventory Management System</h1>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <button onclick="openForm()">➕ Add Item</button>
+
+    <input type="text" id="searchInput" placeholder="Search item...">
+    <button onclick="searchItem()">🔍 Search</button>
+</div>
+
+<!-- CATEGORY BUTTONS -->
+<div class="categories">
+   <button onclick="filterCategory('Monitor')">Monitor</button>
+<button onclick="filterCategory('Keyboard')">Keyboard</button>
+<button onclick="filterCategory('Mouse')">Mouse</button>
+<button onclick="filterCategory('Headphone')">Headphone</button>
+<button onclick="filterCategory('Dongle')">Dongle</button>
+<button onclick="filterCategory('UPS')">UPS</button>
+<button onclick="filterCategory('Router')">Router</button>
+<button onclick="renderTable(allItems)">All</button>
+
+</div>
 
 
-  <p id="lastUpdated">Last Updated: Not yet saved</p>
+<!-- ADD ITEM FORM (POPUP) -->
+<div class="modal" id="itemForm">
+    <div class="modal-content">
+        <h3>Add Inventory Item</h3>
 
-  <div class="controls">
-    <input type="text" id="searchBox" placeholder="Search item...">
-    <button onclick="searchTable()">Search</button>
-    <button onclick="addRow()">Add</button>
-  </div>
+        <input id="name" placeholder="Item Name">
+        
+        <select id="category">
+    <option value="Monitor">Monitor</option>
+    <option value="Keyboard">Keyboard</option>
+    <option value="Mouse">Mouse</option>
+    <option value="Headphone">Headphone</option>
+    <option value="Dongle">Dongle</option>
+    <option value="UPS">UPS</option>
+    <option value="Router">Router</option>
+</select>
 
-  <table id="inventoryTable">
+
+        <input id="serial" placeholder="Serial Number (max 20)">
+        <textarea id="description" placeholder="Item Description (max 20)"></textarea>
+
+        <select id="working">
+            <option value="Working">Working</option>
+            <option value="Not Working">Not Working</option>
+        </select>
+
+        <div class="form-buttons">
+            <button onclick="saveItem()">💾 Save</button>
+            <button onclick="closeForm()">❌ Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ITEMS TABLE -->
+<table>
     <thead>
-      <tr>
-        <th>Table</th>
-        <th>Monitor</th>
-        <th>CPU</th>
-        <th>Keyboard</th>
-        <th>Mouse</th>
-        <th colspan="2">Headset &amp; Condition</th>
-      </tr>
-      <tr>
-        <th></th><th></th><th></th><th></th><th></th>
-        <th>No</th><th>One or Both</th>
-      </tr>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Serial</th>
+            <th>Description</th>
+            <th>Status</th>
+        </tr>
     </thead>
-    <tbody>
-      <!-- rows will appear here -->
-    </tbody>
-  </table>
+    <tbody id="itemTable"></tbody>
+</table>
 
-  <div class="buttons">
-    <button onclick="editRow()">Edit</button>
-    <button onclick="saveTable()">Save</button>
-  </div>
-
-  <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
