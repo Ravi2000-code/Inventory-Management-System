@@ -1,3 +1,4 @@
+/* General Body Styles */
 body {
     margin: 0;
     font-family: "Segoe UI", sans-serif;
@@ -20,113 +21,62 @@ body {
     box-shadow: 0 10px 25px rgba(0,0,0,.15);
 }
 
-.login-box h2 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.login-box input {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
-
-.login-box button {
-    width: 100%;
-    padding: 12px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.login-box p {
-    color: red;
-    text-align: center;
-}
+.login-box h2 { text-align: center; margin-bottom: 20px; }
+.login-box input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
+.login-box button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.login-box p { color: red; text-align: center; }
 
 /* ===== DASHBOARD ===== */
-.topbar {
-    background: #1e293b;
+/* Topbar updated for Flexbox layout */
+.topbar { 
+    background: #1e293b; 
+    color: white; 
+    padding: 15px 25px; 
+    font-size: 18px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+/* Logout Button */
+.logout-btn {
+    background: #ef4444;
     color: white;
-    padding: 15px 25px;
-    font-size: 18px;
-}
-
-.container {
-    padding: 20px;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.actions input {
-    padding: 8px;
-    width: 200px;
-}
-
-.actions button {
-    padding: 8px 14px;
-    background: #2563eb;
     border: none;
-    color: white;
-    border-radius: 5px;
-}
-
-.categories button {
-    margin: 5px;
-    padding: 7px 12px;
-    border: none;
-    border-radius: 5px;
-    background: #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 6px;
     cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
 }
+.logout-btn:hover { background: #dc2626; }
 
-table {
-    width: 100%;
-    background: white;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
+.container { padding: 30px; }
 
-th {
-    background: #2563eb;
-    color: white;
-    padding: 10px;
-}
+/* Action Bar */
+.actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.actions input { padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px; width: 300px; }
+.actions button { padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 500; cursor: pointer; }
 
-td {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-}
+/* Categories */
+.categories button { padding: 8px 16px; border: none; border-radius: 20px; background: #e2e8f0; margin-right: 8px; cursor: pointer; transition: 0.3s; }
+.categories button:hover { background: #2563eb; color: white; }
+
+/* Modern Table */
+.table-container { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #f8fafc; color: #475569; padding: 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+td { padding: 15px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+tr:hover { background-color: #f1f5f9; transition: 0.2s; }
 
 /* ===== MODAL ===== */
-.modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.4);
-    display: none;
-    justify-content: center;
-    align-items: center;
-}
-
-.modal-box {
-    background: white;
-    padding: 20px;
-    width: 350px;
-    border-radius: 8px;
-}
-
-.modal-box input,
-.modal-box select,
-.modal-box textarea {
-    width: 100%;
-    padding: 8px;
-    margin: 6px 0;
-}
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; justify-content: center; align-items: center; z-index: 1000; }
+.modal-box { background: white; padding: 30px; width: 400px; border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); }
+.modal-box h3 { margin-top: 0; margin-bottom: 20px; color: #1e293b; }
+.modal-box label { font-size: 13px; font-weight: 600; color: #64748b; margin-top: 10px; display: block; }
+.modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+.modal-actions { display: flex; gap: 10px; margin-top: 25px; }
+.btn-save { flex: 2; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.btn-save:hover { background: #1d4ed8; }
+.btn-cancel { flex: 1; padding: 10px; background: #e2e8f0; border: none; border-radius: 6px; cursor: pointer; }
+.btn-cancel:hover { background: #cbd5e1; }
